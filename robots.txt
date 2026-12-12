@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hrohera27-dot.github.io/sitemap.xml
