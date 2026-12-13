@@ -1,0 +1,13 @@
+When a cloud edge crosses a solar farm, output can fall very fast. On a 1 MW array, a drop from full sun to shade can take about 800 kW off the output in seconds.
+
+Grid operators set a limit on how fast a plant's output may change. One published example is PREPA's Minimum Technical Requirements for PV projects (V3, section 7): 10 % of rated power per minute. For a 1 MW plant that is 100 kW per minute.
+
+The gap between "800 kW in seconds" and "100 kW per minute" is filled by storage that can deliver power quickly. The energy involved is small. Bridging 200 kW for 30 seconds takes 1.67 kWh. A four-hour energy-shifting battery for the same plant holds 4,000 kWh, so the fast store is 0.04 % of that size. This is a power job, and a supercapacitor bank is suited to it, working beside the battery.
+
+What the plant gains: it meets the grid code, and less energy is curtailed (Marcos et al., Solar Energy 99, 2014, 28–35).
+
+I made a short film that works through these numbers on screen: https://youtu.be/wH8JVhFwk2Y
+
+The same reasoning applies to six other duty cycles: engine cranking, telecom towers, motor starting, rail braking, EV braking and data-centre ride-through. All seven films, with a two-page brief: https://hemantrohera.com/hemant-rohera-videos.html
+
+Hybrid Power Pack: US 10,523,019 B2, with grants in India, Europe (DE/GB/CH), Japan, Canada, Mexico, Vietnam and South Africa. I am exploring licensing of my granted patents, and the research behind them, with multinational companies, directly as patent holder.
