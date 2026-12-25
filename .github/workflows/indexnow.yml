@@ -1,0 +1,37 @@
+name: Tell search engines
+
+# When pages change, notify Bing and other IndexNow engines after the site has deployed.
+# Bing's index also supplies several AI assistants. The key is public by design.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Submit changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          HOST: hrohera27-dot.github.io
+          KEY: 705a2a89b7648e1cac4b2bf9ab566ba1
+        run: |
+          sleep 90
+          git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' ':!404.html' ':!google*.html' ':!_build' ':!_drafts' | head -500 | while read -r f; do
+            f="${f%index.html}"; echo "https://$HOST/$f"
+          done > urls.txt
+          [ -s urls.txt ] || { echo "No pages to submit"; exit 0; }
+          cat urls.txt
+          jq -Rn --arg h "$HOST" --arg k "$KEY" '{host:$h,key:$k,urlList:[inputs]}' < urls.txt > body.json
+          code=$(curl -sS -o reply.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+          echo "IndexNow replied $code"; cat reply.txt
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
