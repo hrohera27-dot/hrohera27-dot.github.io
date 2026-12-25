@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "IndexNow key: public by design, it is served at /<key>.txt on the site"
+regexes = ['''705a2a89b7648e1cac4b2bf9ab566ba1''']

@@ -25,8 +25,9 @@ jobs:
           HOST: hrohera27-dot.github.io
           KEY: 705a2a89b7648e1cac4b2bf9ab566ba1
         run: |
+          set -o pipefail
           sleep 90
-          git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' ':!404.html' ':!google*.html' ':!_build' ':!_drafts' | head -500 | while read -r f; do
+          git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' ':(exclude)404.html' ':(exclude)google*.html' ':(exclude)_build' ':(exclude)_drafts' | head -500 | while read -r f; do
             f="${f%index.html}"; echo "https://$HOST/$f"
           done > urls.txt
           [ -s urls.txt ] || { echo "No pages to submit"; exit 0; }
